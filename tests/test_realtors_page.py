@@ -47,7 +47,9 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_humanized_hero_and_problem_copy(self):
         required_copy = [
-            "Your listing is ready. Your posts should be too.",
+            "You have the listing. You shouldn’t have to plan every post too.",
+            "The Listing Launch Kit gives you an organized process for creating the captions and branded graphics for every stage, from Coming Soon through Sold and the client follow-up after.",
+            "Add the property details, review the work, and publish when you’re ready.",
             "You have the listing. Now the marketing starts.",
             "The Listing Launch Kit gives you one organized process for the entire listing.",
         ]
@@ -72,7 +74,7 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertEqual(self.text.count("ChatGPT"), 1)
 
     def test_listing_intake_does_not_imply_future_details_are_known(self):
-        self.assertIn("Start with one organized listing intake", self.text)
+        self.assertIn("Start with the core property information", self.text)
         self.assertIn("update the few details that change", self.text)
         self.assertNotIn("Six posts from one intake", self.text)
 
