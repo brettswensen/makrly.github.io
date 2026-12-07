@@ -48,8 +48,7 @@ class RealtorsPageTests(unittest.TestCase):
     def test_humanized_hero_and_problem_copy(self):
         required_copy = [
             "You have the listing. You shouldn’t have to plan every post too.",
-            "Enter the core property details once. The kit prepares each caption and branded graphic, so you spend less time writing, designing, and remembering what comes next.",
-            "Less time writing and designing. More time closing deals.",
+            "Enter the core property details once. The kit prepares each caption and branded graphic—less time writing, designing, and remembering what comes next. More time closing deals.",
             "You know this part.",
             "Getting the listing ready is only the beginning.",
             "The quick AI caption isn’t really quick.",
@@ -58,6 +57,7 @@ class RealtorsPageTests(unittest.TestCase):
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
+        self.assertNotIn('class="hero-benefit"', self.html)
 
     def test_hero_visual_shows_the_simple_six_stage_plan(self):
         for line in [
