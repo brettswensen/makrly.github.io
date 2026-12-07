@@ -79,7 +79,18 @@ class RealtorsPageTests(unittest.TestCase):
     def test_review_ctas_match_the_interest_form(self):
         links = self.parser.links
         self.assertIn(("Start with the $99 kit", "#diy"), links)
-        self.assertIn(("Ask about the $499 setup", "#done-for-you"), links)
+        self.assertIn(("Choose the $499 setup", "#done-for-you"), links)
+        self.assertIn(("Choose the $499 setup", "#order"), links)
+        self.assertNotIn("Get the $499 setup", self.text)
+
+    def test_cta_copy_is_clear_without_a_checkout_link(self):
+        self.assertIn("Use it from listing to closing.", self.text)
+        self.assertIn("Six posts carry your listing from launch to close.", self.text)
+        self.assertIn("Your next listing is coming. Be ready for it.", self.text)
+
+    def test_diy_refund_promise_is_clear(self):
+        self.assertIn("14-day money-back guarantee", self.text)
+        self.assertIn("What if the DIY kit is not right for me?", self.text)
 
     def test_all_six_listing_phases_are_named(self):
         for phase in ["Coming Soon", "Just Listed", "Open House", "Under Contract", "Sold", "Thank You and Referral"]:
