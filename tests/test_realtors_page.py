@@ -47,27 +47,31 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_humanized_hero_and_problem_copy(self):
         required_copy = [
-            "You have the listing. You shouldn’t have to plan every post too.",
-            "Enter the core property details once. The kit prepares each caption and branded graphic—less time writing, designing, and remembering what comes next. More time closing deals.",
-            "You know this part.",
-            "Getting the listing ready is only the beginning.",
-            "The quick AI caption isn’t really quick.",
-            "Every change creates another post to remember.",
-            "The Listing Launch Kit lays out what to create at each stage and helps you prepare the caption and branded graphic when you need it.",
+            "A smarter way for realtors to use AI",
+            "Use AI for the whole listing. Not just the next caption.",
+            "Add the core property details once. The Listing Launch Kit maps out six posts, from Coming Soon through client follow-up, and helps prepare each caption and branded graphic as the listing moves forward. You review, edit, and publish.",
+            "Less time creating posts. More time working with clients and closing deals.",
+            "You know how this goes.",
+            "Every listing update becomes another post.",
+            "One AI prompt gives you one caption.",
+            "The next five still depend on you.",
+            "The Listing Launch Kit gives you the full plan before you need it.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
-        self.assertNotIn('class="hero-benefit"', self.html)
+        self.assertIn('class="hero-benefit"', self.html)
 
     def test_hero_visual_shows_the_simple_six_stage_plan(self):
         for line in [
             "Add details",
-            "Get six planned posts",
+            "Follow the six-post plan",
+            "AI helps with each caption and graphic",
             "Review and publish",
-            "One listing. Six planned posts. Nothing forgotten.",
+            "One listing. Six stages mapped out.",
         ]:
             self.assertIn(line, self.text)
         self.assertIn('class="launch-plan"', self.html)
+        self.assertIn('aria-label="Add the core property details, follow the six-post plan as the listing moves forward, then review and publish"', self.html)
         self.assertNotIn('class="compare"', self.html)
 
     def test_hero_headline_uses_a_restrained_desktop_size(self):
@@ -75,45 +79,81 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_makrly_system_positioning_precedes_platform_details(self):
         required_copy = [
-            "Makrly designed the system around the full life of a listing.",
-            "Your listing-marketing system",
-            "This version is configured for Claude because its Projects and Skills make the setup easier to organize and reuse.",
+            "Makrly built the intake, brand setup, six-post plan, and review process.",
+            "Your Makrly listing system",
+            "This version runs in Claude. Makrly designed the system.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
         self.assertGreater(self.html.index("Claude"), self.html.index('id="inside"'))
 
     def test_claude_is_explained_in_the_faq_without_becoming_the_offer(self):
+        self.assertIn("What exactly am I buying?", self.text)
+        self.assertIn("How does AI fit into it?", self.text)
         self.assertIn("What AI platform does the kit use?", self.text)
-        self.assertIn("Is this just a collection of AI prompts?", self.text)
-        self.assertIn("Does it work with ChatGPT?", self.text)
         self.assertIn("Claude is the workspace where this version runs.", self.text)
-        self.assertEqual(self.text.count("ChatGPT"), 1)
+        self.assertNotIn("Does it work with ChatGPT?", self.text)
 
     def test_listing_intake_does_not_imply_future_details_are_known(self):
-        self.assertIn("Start with the core property information", self.text)
-        self.assertIn("update the few details that change", self.text)
-        self.assertNotIn("Six posts from one intake", self.text)
+        self.assertIn("Start with the property details", self.text)
+        self.assertIn("Add dates, status changes, and closing details as the listing moves forward.", self.text)
+        for overpromise in [
+            "Six posts from one intake",
+            "AI prepares six posts",
+            "Six posts ready for review",
+            "Six posts ready for your review",
+        ]:
+            self.assertNotIn(overpromise, self.text)
 
     def test_review_ctas_match_the_interest_form(self):
         links = self.parser.links
         self.assertIn(("Start with the $99 kit", "#diy"), links)
-        self.assertIn(("Choose the $499 setup", "#done-for-you"), links)
-        self.assertIn(("Choose the $499 setup", "#order"), links)
+        self.assertIn(("Have Makrly set it up — $499", "#done-for-you"), links)
+        self.assertIn(("Have Makrly set it up — $499", "#order"), links)
         self.assertNotIn("Get the $499 setup", self.text)
+        option_values = set(re.findall(r"<option(?:\s+value=\"([^\"]+)\")?>([^<]+)</option>", self.html))
+        option_labels = {value or label for value, label in option_values}
+        cta_plans = set(re.findall(r'class="btn [^"]*choose"[^>]+data-plan="([^"]+)"', self.html))
+        self.assertEqual(cta_plans, {"DIY Kit — $99", "Done-for-you setup — $499"})
+        self.assertTrue(cta_plans.issubset(option_labels))
 
     def test_cta_copy_is_clear_without_a_checkout_link(self):
-        self.assertIn("Use it from listing to closing.", self.text)
-        self.assertIn("Six posts carry your listing from launch to close.", self.text)
-        self.assertIn("Your next listing is coming. Be ready for it.", self.text)
+        self.assertIn("Set it up once. Reuse it for every listing.", self.text)
+        self.assertIn("One listing. Six posts mapped out.", self.text)
+        self.assertIn("Your next listing shouldn’t start with a blank AI chat.", self.text)
 
     def test_diy_refund_promise_is_clear(self):
         self.assertIn("14-day money-back guarantee", self.text)
         self.assertIn("What if the DIY kit is not right for me?", self.text)
 
     def test_all_six_listing_phases_are_named(self):
-        for phase in ["Coming Soon", "Just Listed", "Open House", "Under Contract", "Sold", "Thank You and Referral"]:
+        phases = ["Coming Soon", "Just Listed", "Open House", "Sale Pending", "Sold", "Thank You and Referral"]
+        for phase in phases:
             self.assertIn(phase, self.text)
+        positions = [self.html.index(f"<h3>{phase}</h3>") for phase in phases]
+        self.assertEqual(positions, sorted(positions))
+        self.assertNotIn(">Under Contract<", self.html)
+
+    def test_meta_description_covers_the_complete_listing_sequence(self):
+        description = re.search(
+            r'<meta name="description" content="([^"]+)">', self.html
+        )
+        if description is None:
+            self.fail("Missing meta description")
+        meta_content = description.group(1)
+        self.assertIn("Coming Soon through client follow-up", meta_content)
+        self.assertNotIn("Coming Soon to Sold", meta_content)
+
+    def test_simplified_offer_and_pricing_copy_is_present(self):
+        for line in [
+            "Everything is already laid out for you.",
+            "Choose how much setup you want.",
+            "Set it up yourself",
+            "Makrly sets it up",
+            "Which option works for you?",
+            "AI does the first pass. You make the final call.",
+        ]:
+            self.assertIn(line, self.text)
 
     def test_prices_and_product_are_clear(self):
         self.assertIn("The Listing Launch Kit", self.text)
