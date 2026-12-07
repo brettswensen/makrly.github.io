@@ -48,13 +48,30 @@ class RealtorsPageTests(unittest.TestCase):
     def test_humanized_hero_and_problem_copy(self):
         required_copy = [
             "You have the listing. You shouldn’t have to plan every post too.",
-            "The Listing Launch Kit gives you an organized process for creating the captions and branded graphics for every stage, from Coming Soon through Sold and the client follow-up after.",
-            "Add the property details, review the work, and publish when you’re ready.",
-            "You have the listing. Now the marketing starts.",
-            "The Listing Launch Kit gives you one organized process for the entire listing.",
+            "Enter the core property details once. The kit prepares each caption and branded graphic, so you spend less time writing, designing, and remembering what comes next.",
+            "Less time writing and designing. More time closing deals.",
+            "You know this part.",
+            "Getting the listing ready is only the beginning.",
+            "The quick AI caption isn’t really quick.",
+            "Every change creates another post to remember.",
+            "The Listing Launch Kit lays out what to create at each stage and helps you prepare the caption and branded graphic when you need it.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
+
+    def test_hero_visual_shows_the_simple_six_stage_plan(self):
+        for line in [
+            "Add details",
+            "Get six planned posts",
+            "Review and publish",
+            "One listing. Six planned posts. Nothing forgotten.",
+        ]:
+            self.assertIn(line, self.text)
+        self.assertIn('class="launch-plan"', self.html)
+        self.assertNotIn('class="compare"', self.html)
+
+    def test_hero_headline_uses_a_restrained_desktop_size(self):
+        self.assertIn("font-size:clamp(44px,5vw,68px)", self.html)
 
     def test_makrly_system_positioning_precedes_platform_details(self):
         required_copy = [
