@@ -48,11 +48,33 @@ class RealtorsPageTests(unittest.TestCase):
     def test_humanized_hero_and_problem_copy(self):
         required_copy = [
             "Your listing is ready. Your posts should be too.",
-            "The listing is live. Now you still have six posts to make.",
-            "The Listing Launch Kit gives you one process for the entire listing instead.",
+            "You have the listing. Now the marketing starts.",
+            "The Listing Launch Kit gives you one organized process for the entire listing.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
+
+    def test_makrly_system_positioning_precedes_platform_details(self):
+        required_copy = [
+            "Makrly designed the system around the full life of a listing.",
+            "Your listing-marketing system",
+            "This version is configured for Claude because its Projects and Skills make the setup easier to organize and reuse.",
+        ]
+        for line in required_copy:
+            self.assertIn(line, self.text)
+        self.assertGreater(self.html.index("Claude"), self.html.index('id="inside"'))
+
+    def test_claude_is_explained_in_the_faq_without_becoming_the_offer(self):
+        self.assertIn("What AI platform does the kit use?", self.text)
+        self.assertIn("Is this just a collection of AI prompts?", self.text)
+        self.assertIn("Does it work with ChatGPT?", self.text)
+        self.assertIn("Claude is the workspace where this version runs.", self.text)
+        self.assertEqual(self.text.count("ChatGPT"), 1)
+
+    def test_listing_intake_does_not_imply_future_details_are_known(self):
+        self.assertIn("Start with one organized listing intake", self.text)
+        self.assertIn("update the few details that change", self.text)
+        self.assertNotIn("Six posts from one intake", self.text)
 
     def test_review_ctas_match_the_interest_form(self):
         links = self.parser.links
