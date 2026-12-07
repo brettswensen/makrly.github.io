@@ -45,22 +45,22 @@ class RealtorsPageTests(unittest.TestCase):
         required = {"top", "problem", "listing-sequence", "how-it-works", "pricing", "faq"}
         self.assertTrue(required.issubset(self.parser.ids), required - self.parser.ids)
 
-    def test_approved_hero_and_problem_copy(self):
+    def test_humanized_hero_and_problem_copy(self):
         required_copy = [
-            "Stop posting like every other agent.",
-            "The post becomes one more job after the listing is live.",
-            "The Listing Launch Kit gives you a repeatable way to handle the whole listing, not just today’s post.",
+            "Your listing is ready. Your posts should be too.",
+            "The listing is live. Now you still have six posts to make.",
+            "The Listing Launch Kit gives you one process for the entire listing instead.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
 
-    def test_exact_ctas_are_present_and_actionable(self):
+    def test_review_ctas_match_the_interest_form(self):
         links = self.parser.links
-        self.assertIn(("Get the $99 Kit", "#diy"), links)
-        self.assertIn(("Get Set Up for $499", "#done-for-you"), links)
+        self.assertIn(("Start with the $99 kit", "#diy"), links)
+        self.assertIn(("Ask about the $499 setup", "#done-for-you"), links)
 
     def test_all_six_listing_phases_are_named(self):
-        for phase in ["Coming Soon", "Just Listed", "Open House", "Under Contract", "Sold", "Referral Request"]:
+        for phase in ["Coming Soon", "Just Listed", "Open House", "Under Contract", "Sold", "Thank You and Referral"]:
             self.assertIn(phase, self.text)
 
     def test_prices_and_product_are_clear(self):
@@ -80,6 +80,16 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn('aria-live="polite"', self.html)
         self.assertIn('@media (prefers-reduced-motion: reduce)', self.html)
         self.assertIn('scroll-margin-top:96px', self.html)
+
+    def test_ai_sounding_copy_is_removed(self):
+        for phrase in [
+            "repeatable workflow",
+            "same core system",
+            "More than a folder of prompts.",
+            "Every update is already part of the plan.",
+            "Same listing. Better launch.",
+        ]:
+            self.assertNotIn(phrase, self.text)
 
     def test_unsupported_claims_are_not_present(self):
         self.assertNotIn("Setup takes 15 minutes", self.text)
