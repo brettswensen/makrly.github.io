@@ -27,6 +27,7 @@
     .faq-section{background:white;padding-top:20px}.faq{max-width:850px;margin:45px auto 0;border-top:1px solid var(--line)}details{border-bottom:1px solid var(--line);padding:22px 2px}summary{cursor:pointer;font-size:18px;font-weight:800;list-style:none;display:flex;justify-content:space-between;gap:20px}summary::-webkit-details-marker{display:none}summary:after{content:"+";color:var(--mint-dark);font-size:25px}details[open] summary:after{content:"–"}details p{color:var(--muted);max-width:720px;margin:15px 0 0}
     .final{padding:90px 0;background:var(--mint);color:var(--navy);text-align:center}.final h2{max-width:780px;margin:0 auto 18px}.final p{font-size:19px;max-width:620px;margin:0 auto 28px}.final .btn-primary{background:var(--navy);color:white}.final .btn-secondary{border-color:rgba(7,13,31,.35);color:var(--navy);background:rgba(255,255,255,.25)}
     footer{background:var(--navy);color:#9da9ba;padding:34px 0}.foot{display:flex;justify-content:space-between;gap:20px;align-items:center;font-size:13px}.foot img{width:115px}.foot a{text-decoration:none;color:#dbe4ef}
+    @media(max-height:720px) and (min-width:981px){.hero{min-height:0;padding:105px 0 32px}.hero h1{font-size:clamp(42px,4.3vw,58px);margin-bottom:16px}.hero .eyebrow{margin-bottom:12px}.hero .lede{font-size:18px;line-height:1.42}.hero-benefit{margin-top:12px}.hero .hero-actions{margin:18px 0 10px}.launch-plan{padding:18px}.plan-head{padding-bottom:13px}.plan-flow{padding:13px 0}.flow-step{min-height:78px;padding:10px}.flow-step i{margin-bottom:7px}.stage-board{padding:12px}.stage-title{margin-bottom:8px}.stage-chip{padding:7px 9px}.plan-result{margin-top:8px}}
     @media(max-width:980px){.hero-grid,.problem-grid,.inside-grid,.order-box{grid-template-columns:1fr}.hero{padding-top:130px}.launch-plan{width:min(620px,100%);margin:10px auto 0}.problem-sticky{position:static}.phase-grid{grid-template-columns:repeat(3,1fr)}.steps{grid-template-columns:1fr}.inside-grid{gap:40px}.kit-box{max-width:590px}.problem-grid{gap:40px}}
     @media(max-width:720px){:root{--wrap:min(100% - 28px,1160px)}section{padding:78px 0}.navlinks{position:absolute;top:76px;left:0;right:0;padding:20px;background:var(--navy);display:none;flex-direction:column;align-items:stretch;border-top:1px solid #26324a}.navlinks.open{display:flex}.menu{display:block}.hero{min-height:auto}.hero-grid{gap:38px}.launch-plan{transform:none}.phase-grid{grid-template-columns:repeat(2,1fr)}.price-grid{grid-template-columns:1fr}.output{align-items:flex-start;flex-direction:column}.two{grid-template-columns:1fr}.order-box{padding:28px}.foot{flex-direction:column;text-align:center}.hero-actions .btn,.final .btn{width:100%}}
     @media(max-width:480px){h1{font-size:40px}.launch-plan{padding:16px}.plan-head{grid-template-columns:1fr}.plan-head em{grid-column:1;grid-row:3;width:max-content;margin-top:7px}.plan-flow{grid-template-columns:1fr;gap:7px}.flow-step{min-height:auto;display:grid;grid-template-columns:28px 1fr;column-gap:10px}.flow-step i{grid-row:1 / 3;margin:0}.flow-step small{margin-top:2px}.flow-arrow{text-align:center;transform:rotate(90deg)}.stage-list{grid-template-columns:1fr 1fr}.phase-grid{grid-template-columns:1fr 1fr;gap:8px}.phase{min-height:220px;padding:17px 14px}.problem .pain{grid-template-columns:36px 1fr;padding:18px}.pain-num{width:36px;height:36px}.price-card{padding:28px}.order-box{padding:22px}.kit-box:before{display:none}}
@@ -49,10 +50,10 @@
   <section class="hero" id="top">
     <div class="wrap hero-grid">
       <div>
-        <span class="eyebrow">A smarter way for realtors to use AI</span>
-        <h1>Use AI for the whole listing. <span class="accent">Not just the next caption.</span></h1>
-        <p class="lede">Add the core property details once. The Listing Launch Kit maps out six posts, from Coming Soon through client follow-up, and helps prepare each caption and branded graphic as the listing moves forward. You review, edit, and publish.</p>
-        <p class="hero-benefit">Less time creating posts. More time working with clients and closing deals.</p>
+        <span class="eyebrow">A practical place for realtors to start with AI</span>
+        <h1>Want AI to help with your listings, but <span class="accent">don’t know where to start?</span></h1>
+        <p class="lede">Use AI for the whole listing, not just the next caption. The Listing Launch Kit walks you through creating captions and branded graphics for every stage.</p>
+        <p class="hero-benefit">Little to no prior AI experience needed.</p>
         <div class="hero-actions"><a class="btn btn-primary" href="#diy">Start with the $99 kit</a><a class="btn btn-secondary" href="#done-for-you">Have Makrly set it up — $499</a></div>
         <p class="micro">Nothing posts automatically. You stay in control.</p>
       </div>
@@ -71,13 +72,13 @@
 
   <section class="problem" id="problem">
     <div class="wrap problem-grid">
-      <div class="problem-sticky"><span class="eyebrow">You know how this goes.</span><h2>Every listing update becomes another post.</h2><p class="section-lede">Coming Soon. Just Listed. Open House. Sale Pending. Sold. Then the client thank-you. Every stage needs another caption and another graphic.</p></div>
+      <div class="problem-sticky"><span class="eyebrow">Does this sound familiar?</span><h2>Feeling like you need AI to stay competitive?</h2><p class="section-lede">You know it could help, but opening a blank AI chat and figuring out what to ask is another job. The Listing Launch Kit gives you a clear place to start.</p></div>
       <div>
         <div class="pain-list">
-          <article class="pain"><span class="pain-num">1</span><div><h3>One AI prompt gives you one caption.</h3><p>You still have to explain the property, fix the generic language, and design the post.</p></div></article>
-          <article class="pain"><span class="pain-num">2</span><div><h3>The next five still depend on you.</h3><p>If you get busy, the open house post gets rushed, the Sold post comes late, or the client follow-up never happens.</p></div></article>
+          <article class="pain"><span class="pain-num">1</span><div><h3>One random prompt gives you one caption.</h3><p>You still have to explain the property, fix the generic language, and design the post.</p></div></article>
+          <article class="pain"><span class="pain-num">2</span><div><h3>Makrly gives you the plan for the entire listing.</h3><p>Follow the six-post plan, add the details that change, and use AI to prepare each caption and graphic.</p></div></article>
         </div>
-        <div class="transition">The Listing Launch Kit gives you the full plan before you need it.</div>
+        <div class="transition">A clear place to start. A plan you can reuse.</div>
       </div>
     </div>
   </section>
@@ -97,7 +98,7 @@
   </section>
 
   <section class="how" id="how-it-works">
-    <div class="wrap"><h2>Set it up once. Reuse it for every listing.</h2>
+    <div class="wrap"><h2>Little to no AI experience needed.</h2><p class="section-lede">We walk you through the setup step by step. Add the property details, follow the six-post plan, and use AI to prepare each caption and graphic.</p>
       <div class="steps">
         <article class="step"><span>STEP 01</span><h3>Add your brand</h3><div class="step-line"></div><p>Upload your logo, colors, headshot, brokerage requirements, and a few posts that sound like you.</p></article>
         <article class="step"><span>STEP 02</span><h3>Add the property</h3><div class="step-line"></div><p>Enter the core facts and selling points, then update the few details that change as the listing moves forward.</p></article>
@@ -157,7 +158,7 @@
     </div></div>
   </section>
 
-  <section class="final"><div class="wrap"><h2>Your next listing shouldn’t start with a blank AI chat.</h2><p>Start with the property details. Follow the six-post plan. Review the work and get back to the rest of the listing.</p><div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="#diy">Start with the $99 kit</a><a class="btn btn-secondary" href="#done-for-you">Have Makrly set it up — $499</a></div></div></section>
+  <section class="final"><div class="wrap"><h2>Get ahead with AI. Start with your next listing.</h2><p>You do not need to master every AI tool. You need one practical system built around work you already understand.</p><div class="hero-actions" style="justify-content:center"><a class="btn btn-primary" href="#diy">Start with the $99 kit</a><a class="btn btn-secondary" href="#done-for-you">Have Makrly set it up — $499</a></div></div></section>
 </main>
 <footer><div class="wrap foot"><a href="../" aria-label="Makrly home"><img src="../shared-assets/signatures/makrly-horizontal-logo-dark-bg.svg" alt="Makrly"></a><span>Practical AI systems built around the work you already do.</span><span>© <span id="year"></span> Makrly · <a href="mailto:brett@makrly.io">brett@makrly.io</a></span></div></footer>
 <script>

@@ -45,21 +45,33 @@ class RealtorsPageTests(unittest.TestCase):
         required = {"top", "problem", "listing-sequence", "how-it-works", "pricing", "faq"}
         self.assertTrue(required.issubset(self.parser.ids), required - self.parser.ids)
 
-    def test_humanized_hero_and_problem_copy(self):
+    def test_clark_style_hero_and_problem_copy(self):
         required_copy = [
-            "A smarter way for realtors to use AI",
-            "Use AI for the whole listing. Not just the next caption.",
-            "Add the core property details once. The Listing Launch Kit maps out six posts, from Coming Soon through client follow-up, and helps prepare each caption and branded graphic as the listing moves forward. You review, edit, and publish.",
-            "Less time creating posts. More time working with clients and closing deals.",
-            "You know how this goes.",
-            "Every listing update becomes another post.",
-            "One AI prompt gives you one caption.",
-            "The next five still depend on you.",
-            "The Listing Launch Kit gives you the full plan before you need it.",
+            "A practical place for realtors to start with AI",
+            "Want AI to help with your listings, but don’t know where to start?",
+            "Use AI for the whole listing, not just the next caption. The Listing Launch Kit walks you through creating captions and branded graphics for every stage.",
+            "Little to no prior AI experience needed.",
+            "Does this sound familiar?",
+            "Feeling like you need AI to stay competitive?",
+            "You know it could help, but opening a blank AI chat and figuring out what to ask is another job. The Listing Launch Kit gives you a clear place to start.",
+            "One random prompt gives you one caption.",
+            "Makrly gives you the plan for the entire listing.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
         self.assertIn('class="hero-benefit"', self.html)
+
+    def test_beginner_reassurance_and_get_ahead_close_are_present(self):
+        self.assertIn("Little to no AI experience needed.", self.text)
+        self.assertIn(
+            "We walk you through the setup step by step. Add the property details, follow the six-post plan, and use AI to prepare each caption and graphic.",
+            self.text,
+        )
+        self.assertIn("Get ahead with AI. Start with your next listing.", self.text)
+        self.assertIn(
+            "You do not need to master every AI tool. You need one practical system built around work you already understand.",
+            self.text,
+        )
 
     def test_hero_visual_shows_the_simple_six_stage_plan(self):
         for line in [
@@ -76,6 +88,12 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_hero_headline_uses_a_restrained_desktop_size(self):
         self.assertIn("font-size:clamp(44px,5vw,68px)", self.html)
+
+    def test_short_desktop_hero_has_a_compact_layout(self):
+        self.assertIn("@media(max-height:720px) and (min-width:981px)", self.html)
+        self.assertIn(".hero{min-height:0;padding:105px 0 32px}", self.html)
+        self.assertIn(".hero h1{font-size:clamp(42px,4.3vw,58px);margin-bottom:16px}", self.html)
+        self.assertIn(".hero .hero-actions{margin:18px 0 10px}", self.html)
 
     def test_makrly_system_positioning_precedes_platform_details(self):
         required_copy = [
@@ -118,9 +136,9 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertTrue(cta_plans.issubset(option_labels))
 
     def test_cta_copy_is_clear_without_a_checkout_link(self):
-        self.assertIn("Set it up once. Reuse it for every listing.", self.text)
+        self.assertIn("Little to no AI experience needed.", self.text)
         self.assertIn("One listing. Six posts mapped out.", self.text)
-        self.assertIn("Your next listing shouldn’t start with a blank AI chat.", self.text)
+        self.assertIn("Get ahead with AI. Start with your next listing.", self.text)
 
     def test_diy_refund_promise_is_clear(self):
         self.assertIn("14-day money-back guarantee", self.text)
@@ -189,6 +207,9 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertNotIn("language it gives every other agent", self.text)
         self.assertNotIn("graphic direction", self.text)
         self.assertNotIn("Branded graphic prompts", self.text)
+        self.assertNotIn("3–5 minutes", self.text)
+        self.assertNotIn("3-5 minutes", self.text)
+        self.assertNotIn("Created by real estate agents", self.text)
 
 
 if __name__ == "__main__":
