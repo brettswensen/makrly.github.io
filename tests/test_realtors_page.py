@@ -47,7 +47,7 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_clark_style_hero_and_problem_copy(self):
         required_copy = [
-            "A practical place for realtors to start with AI",
+            "Built by real estate agents, for real estate agents.",
             "Want AI to help with your listings, but don’t know where to start?",
             "Use AI for the whole listing, not just the next caption. The Listing Launch Kit walks you through creating captions and branded graphics for every stage.",
             "Little to no prior AI experience needed.",
@@ -60,6 +60,14 @@ class RealtorsPageTests(unittest.TestCase):
         for line in required_copy:
             self.assertIn(line, self.text)
         self.assertIn('class="hero-benefit"', self.html)
+
+    def test_agent_built_and_three_to_five_minute_callouts_are_present(self):
+        self.assertIn("Built by real estate agents, for real estate agents.", self.text)
+        self.assertIn("Create your next listing post in 3–5 minutes.*", self.text)
+        self.assertIn(
+            "*After initial setup, with your current listing details ready.",
+            self.text,
+        )
 
     def test_beginner_reassurance_and_get_ahead_close_are_present(self):
         self.assertIn("Little to no AI experience needed.", self.text)
@@ -207,9 +215,7 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertNotIn("language it gives every other agent", self.text)
         self.assertNotIn("graphic direction", self.text)
         self.assertNotIn("Branded graphic prompts", self.text)
-        self.assertNotIn("3–5 minutes", self.text)
-        self.assertNotIn("3-5 minutes", self.text)
-        self.assertNotIn("Created by real estate agents", self.text)
+
 
 
 if __name__ == "__main__":
