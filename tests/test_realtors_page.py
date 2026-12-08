@@ -45,29 +45,27 @@ class RealtorsPageTests(unittest.TestCase):
         required = {"top", "problem", "listing-sequence", "how-it-works", "pricing", "faq"}
         self.assertTrue(required.issubset(self.parser.ids), required - self.parser.ids)
 
-    def test_clark_style_hero_and_problem_copy(self):
+    def test_human_centered_hero_and_problem_copy(self):
         required_copy = [
             "Built by real estate agents, for real estate agents.",
             "Want AI to help with your listings, but don’t know where to start?",
-            "Use AI for the whole listing, not just the next caption. The Listing Launch Kit walks you through creating captions and branded graphics for every stage.",
-            "Little to no prior AI experience needed.",
+            "Maybe you’ve been meaning to try it. Maybe you have, but the caption still didn’t sound like your listing. The Listing Launch Kit walks you through six posts for one listing, with AI helping on captions and branded graphics.",
+            "Step-by-step instructions included.",
             "Does this sound familiar?",
-            "Feeling like you need AI to stay competitive?",
-            "You know it could help, but opening a blank AI chat and figuring out what to ask is another job. The Listing Launch Kit gives you a clear place to start.",
-            "One random prompt gives you one caption.",
-            "Makrly gives you the plan for the entire listing.",
+            "The caption is only one part of the job.",
+            "First you try to get it to sound like you. Then there’s the graphic, the next post, and the details that change as the listing moves along. It can turn into one more thing on an already full plate.",
         ]
         for line in required_copy:
             self.assertIn(line, self.text)
-        self.assertIn('class="hero-benefit"', self.html)
+        problem_copy = self.html.split('<section class="problem"', 1)[1].split("</section>", 1)[0]
+        self.assertNotIn("six-post plan", problem_copy)
+        self.assertNotIn("random prompt", problem_copy)
 
-    def test_agent_built_and_three_to_five_minute_callouts_are_present(self):
+    def test_unverified_speed_claim_is_not_present(self):
         self.assertIn("Built by real estate agents, for real estate agents.", self.text)
-        self.assertIn("Create your next listing post in 3–5 minutes.*", self.text)
-        self.assertIn(
-            "*After initial setup, with your current listing details ready.",
-            self.text,
-        )
+        self.assertNotRegex(self.text, r"\b3\s*[-–]\s*5\s+minutes?\b")
+        self.assertNotRegex(self.text, r"\bin minutes\b")
+        self.assertNotIn("After initial setup, with your current listing details ready.", self.text)
 
     def test_beginner_reassurance_and_get_ahead_close_are_present(self):
         self.assertIn("Little to no AI experience needed.", self.text)
