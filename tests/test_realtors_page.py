@@ -79,8 +79,7 @@ class RealtorsPageTests(unittest.TestCase):
             "Add the listing details and photos",
             "Step 3",
             "Get six posts and a Just Listed reel",
-            "a cinematic reel for the Just Listed launch",
-            "Each stage gets its own post, from Coming Soon through Sold.",
+            "Six captions, six branded graphics, and a cinematic Just Listed reel, all in your colors and voice.",
             "Step 4",
             "Make them yours and share when ready",
         ]:
@@ -89,22 +88,38 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertNotRegex(walkthrough, r"STEP 0[1-4]")
         self.assertNotIn("a cinematic reel that carries the listing from Coming Soon through Sold", walkthrough)
 
-    def test_walkthrough_graphics_are_accessible_and_present(self):
-        expected = [
-            "01-brand-setup.svg",
-            "02-listing-intake.svg",
-            "03-campaign-output.svg",
-            "04-edit-share.svg",
-        ]
+    def test_walkthrough_media_is_accessible_responsive_and_present(self):
         walkthrough = self.section("walkthrough")
-        for filename in expected:
-            self.assertIn(f'assets/walkthrough/{filename}', walkthrough)
+        static_stems = ["step-01-brand", "step-02-listing", "step-04-share"]
+        for stem in static_stems:
+            for suffix in ("png", "webp", "@2x.webp"):
+                filename = f"{stem}{suffix}" if suffix.startswith("@") else f"{stem}.{suffix}"
+                self.assertIn(f"assets/walkthrough/{filename}", walkthrough)
+                self.assertTrue((ASSETS / "walkthrough" / filename).is_file())
+        for filename in [
+            "step-03-campaign.webp",
+            "step-03-campaign.mp4",
+            "step-03-campaign.webm",
+        ]:
+            self.assertIn(f"assets/walkthrough/{filename}", walkthrough)
             self.assertTrue((ASSETS / "walkthrough" / filename).is_file())
-        walkthrough_images = [img for img in self.parser.images if "assets/walkthrough/" in img.get("src", "")]
-        self.assertEqual(len(walkthrough_images), 4)
-        for image in walkthrough_images:
-            self.assertTrue(image.get("alt"))
-            self.assertEqual(image.get("loading"), "lazy")
+        self.assertEqual(walkthrough.count('width="1120" height="800"'), 5)
+        self.assertNotIn("01-brand-setup.svg", walkthrough)
+        self.assertNotIn("02-listing-intake.svg", walkthrough)
+        self.assertNotIn("03-campaign-output.svg", walkthrough)
+        self.assertNotIn("04-edit-share.svg", walkthrough)
+        self.assertIn('class="walk-video" muted loop playsinline preload="none"', walkthrough)
+        self.assertNotIn('class="walk-video" autoplay', walkthrough)
+        self.assertIn('class="walk-video-still"', walkthrough)
+        self.assertIn('aria-label="The six finished social media posts and the Just Listed reel playing on a phone"', walkthrough)
+        self.assertIn("prefers-reduced-motion: reduce", self.html)
+        self.assertIn("walkVideo.play()", self.html)
+
+    def test_walkthrough_copy_matches_supplied_media(self):
+        walkthrough = self.section("walkthrough")
+        self.assertIn("brokerage details so every post feels like you.", walkthrough)
+        self.assertNotIn("brokerage rules so every post feels like you.", walkthrough)
+        self.assertIn("Six captions, six branded graphics, and a cinematic Just Listed reel, all in your colors and voice.", walkthrough)
 
     def test_six_phase_cards_use_anonymized_responsive_assets(self):
         phases = [
@@ -131,8 +146,8 @@ class RealtorsPageTests(unittest.TestCase):
     def test_product_outputs_are_clear(self):
         for line in [
             "six ready-to-share social posts",
-            "six captions, six branded graphics",
-            "a cinematic reel for the Just Listed launch",
+            "Six captions, six branded graphics",
+            "cinematic Just Listed reel",
             "six 9:16 posts and one cinematic Just Listed reel",
         ]:
             self.assertIn(line, self.text)
