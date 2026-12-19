@@ -71,16 +71,21 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertLess(self.html.index('id="walkthrough"'), self.html.index('id="listing-sequence"'))
         walkthrough = self.section("walkthrough")
         for line in [
-            "4 steps to results",
             "From listing details to a ready-to-post campaign",
+            "Step 1",
             "Set up your voice and brand once",
+            "Step 2",
             "Add the listing details and photos",
+            "Step 3",
             "Get six posts and a Just Listed reel",
             "a cinematic reel for the Just Listed launch",
             "Each stage gets its own post, from Coming Soon through Sold.",
+            "Step 4",
             "Make them yours and share when ready",
         ]:
             self.assertIn(line, walkthrough)
+        self.assertNotIn("4 steps to results", walkthrough)
+        self.assertNotRegex(walkthrough, r"STEP 0[1-4]")
         self.assertNotIn("a cinematic reel that carries the listing from Coming Soon through Sold", walkthrough)
 
     def test_walkthrough_graphics_are_accessible_and_present(self):
@@ -130,7 +135,10 @@ class RealtorsPageTests(unittest.TestCase):
         ]:
             self.assertIn(line, self.text)
         self.assertIn("Sound like the agent you already are.", self.text)
+        self.assertIn("Generic AI can describe a house. It can’t sound like you. The kit uses your examples and Makrly’s voice rules, so your posts read like you wrote them — not like another feed full of generic AI copy.", self.text)
         self.assertIn("You set up your voice once, add each listing’s details, and review before anything goes live.", self.text)
+        self.assertNotIn("Built around your voice", self.text)
+        self.assertNotIn("generic AI slop", self.text)
 
     def test_kit_and_pricing_match_approved_offer(self):
         for line in [
