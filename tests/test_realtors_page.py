@@ -78,6 +78,7 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn('<dialog class="sample-reel-dialog" id="sample-reel"', self.html)
         self.assertIn('Full sample reel · 38 seconds · no audio', self.html)
         self.assertIn(f'<video controls playsinline preload="none" width="1080" height="1920" poster="assets/hero-v2/just-listed-preview.jpg" src="{reel}"', self.html)
+        self.assertRegex(self.html, r'<div class="sample-reel-frame"><video[^>]*></video><form method="dialog"><button class="reel-close" aria-label="Close reel" autofocus>')
         self.assertTrue((PAGE.parent / reel).is_file())
         self.assertTrue((PAGE.parent / "assets/hero-v2/just-listed-preview.jpg").is_file())
         self.assertIn(("Get the $97 kit", "#diy"), parser.links)
