@@ -64,6 +64,26 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn(("Kit + setup help", "#done-for-you"), self.parser.links)
         self.assertNotIn("Get setup help for $397", self.text)
 
+    def test_realtor_hero_uses_new_tablet_loop_and_poster(self):
+        hero = self.section("top")
+        video_match = re.search(r'<video class="hero-video"[^>]*>', hero)
+        assert video_match is not None, "Hero video is missing"
+        video = video_match.group()
+        poster = "assets/hero-v2/makrly-hero-poster@2x.jpg"
+        for path, mime in [
+            ("assets/hero-v2/makrly-hero@2x.webm", "video/webm"),
+            ("assets/hero-v2/makrly-hero@2x.mp4", "video/mp4"),
+        ]:
+            self.assertIn(f'<source src="{path}" type="{mime}">', hero)
+            self.assertTrue((PAGE.parent / path).is_file(), path)
+        self.assertIn(f'poster="{poster}"', video)
+        self.assertIn(f'class="hero-video-still" src="{poster}"', hero)
+        self.assertTrue((PAGE.parent / poster).is_file())
+        self.assertIn('width="520" height="630"', video)
+        self.assertNotIn(" autoplay", video)
+        self.assertNotIn('src="assets/makrly-hero.mp4"', hero)
+        self.assertIn('aria-label="Animation showing how listing photos and details become captions, branded graphics, and a Just Listed reel."', hero)
+
     def test_problem_copy_and_walkthrough_placement(self):
         problem = self.section("problem")
         self.assertIn("Your seller trusted you with more than a yard sign.", problem)
