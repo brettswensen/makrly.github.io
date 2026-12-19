@@ -64,7 +64,7 @@ class RealtorsPageTests(unittest.TestCase):
             "Plus, a cinematic ‘Just Listed’ reel",
             "Set up your voice and brand once, then use the same system for every listing.",
             "Get the $97 kit",
-            "Kit + setup help",
+            "Kit + AI setup help $397",
             "Cinematic Just Listed reel included",
             "$97 one time. No monthly fee. You review every post.",
         ]
@@ -73,7 +73,7 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn('<strong class="accent">Plus, a cinematic ‘Just Listed’ reel</strong>', hero)
         self.assertRegex(hero, r'<p class="hero-reel-note"><svg[^>]*aria-hidden="true"')
         self.assertIn(("Get the $97 kit", "#diy"), parser.links)
-        self.assertIn(("Kit + setup help", "#done-for-you"), parser.links)
+        self.assertIn(("Kit + AI setup help $397", "#done-for-you"), parser.links)
         self.assertNotIn("Get setup help for $397", self.text)
 
     def test_realtor_hero_uses_new_tablet_loop_and_poster(self):
