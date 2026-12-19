@@ -117,7 +117,9 @@ class RealtorsPageTests(unittest.TestCase):
         ]
         sequence = self.section("listing-sequence")
         self.assertIn("One listing. Six posts and one reel.", sequence)
-        self.assertIn("Every stage includes a caption draft and a branded graphic output. The Just Listed stage also includes a cinematic reel.", sequence)
+        self.assertNotIn("Every stage includes a caption draft and a branded graphic output.", sequence)
+        self.assertNotIn("Clear deliverables, ready for your review", sequence)
+        self.assertNotIn("The product outputs are six static 9:16 posts", sequence)
         for stem, title in phases:
             self.assertIn(f'assets/phases/{stem}.webp', sequence)
             self.assertIn(f'assets/phases/{stem}.jpg', sequence)
@@ -126,13 +128,12 @@ class RealtorsPageTests(unittest.TestCase):
                 self.assertTrue((ASSETS / "phases" / f"{stem}.{suffix}").is_file())
         self.assertEqual(sequence.count('width="720" height="900"'), 6)
 
-    def test_product_outputs_and_mls_boundary_are_clear(self):
+    def test_product_outputs_are_clear(self):
         for line in [
-            "six static 9:16 posts",
-            "six captions",
-            "six branded graphics",
-            "one Just Listed cinematic reel",
-            "MLS remarks are not included.",
+            "six ready-to-share social posts",
+            "six captions, six branded graphics",
+            "a cinematic reel for the Just Listed launch",
+            "six 9:16 posts and one cinematic Just Listed reel",
         ]:
             self.assertIn(line, self.text)
         self.assertIn("Sound like the agent you already are.", self.text)
