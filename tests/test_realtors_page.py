@@ -61,7 +61,8 @@ class RealtorsPageTests(unittest.TestCase):
         ]:
             self.assertIn(line, self.text)
         self.assertIn(("Get the $97 kit", "#diy"), self.parser.links)
-        self.assertIn(("Get setup help for $397", "#done-for-you"), self.parser.links)
+        self.assertIn(("Kit + setup help", "#done-for-you"), self.parser.links)
+        self.assertNotIn("Get setup help for $397", self.text)
 
     def test_problem_copy_and_walkthrough_placement(self):
         problem = self.section("problem")
