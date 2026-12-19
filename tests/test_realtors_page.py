@@ -164,7 +164,9 @@ class RealtorsPageTests(unittest.TestCase):
         ]:
             self.assertIn(line, self.text)
         self.assertIn("Sound like the agent you already are.", self.text)
-        self.assertIn("Generic AI can describe a house. It can’t sound like you. The kit uses your examples and Makrly’s voice rules, so your posts read like you wrote them — not like another feed full of generic AI copy.", self.text)
+        self.assertIn("Most AI can describe a house. The problem is, it sounds like everyone else. Makrly starts with your own words, your style, and the way you talk to clients, so the finished posts actually sound like you.", self.text)
+        self.assertNotIn("Generic AI can describe a house.", self.text)
+        self.assertNotIn("—", self.text)
         self.assertIn("You set up your voice once, add each listing’s details, and review before anything goes live.", self.text)
         self.assertNotIn("Built around your voice", self.text)
         self.assertNotIn("generic AI slop", self.text)
