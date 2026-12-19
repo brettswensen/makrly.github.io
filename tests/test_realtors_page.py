@@ -53,15 +53,27 @@ class RealtorsPageTests(unittest.TestCase):
     def test_required_sections_and_approved_hero_copy(self):
         required = {"top", "problem", "walkthrough", "listing-sequence", "how-it-works", "inside", "pricing", "faq"}
         self.assertTrue(required.issubset(self.parser.ids), required - self.parser.ids)
-        for line in [
+        hero = self.section("top")
+        parser = PageParser()
+        parser.feed(hero)
+        text = " ".join(parser.text)
+        lines = [
             "Built by real estate agents, for real estate agents.",
-            "The AI listing kit that doesn’t sound like AI.",
-            "Turn one listing into six ready-to-share social posts, with captions and branded graphics from Coming Soon through Sold, plus a cinematic reel for the Just Listed launch. Set up your voice and brand once, then use the same system for every listing.",
+            "The Social Media AI Listing Kit that doesn’t sound like AI.",
+            "Turn one listing into six ready-to-share social posts.",
+            "Plus, a cinematic Just Listed reel.",
+            "Set up your voice and brand once, then use the same system for every listing.",
+            "Get the $97 kit",
+            "Kit + setup help",
+            "Cinematic Just Listed reel included",
             "$97 one time. No monthly fee. You review every post.",
-        ]:
-            self.assertIn(line, self.text)
-        self.assertIn(("Get the $97 kit", "#diy"), self.parser.links)
-        self.assertIn(("Kit + setup help", "#done-for-you"), self.parser.links)
+        ]
+        positions = [text.index(line) for line in lines]
+        self.assertEqual(positions, sorted(positions))
+        self.assertIn('<strong class="accent">Plus, a cinematic Just Listed reel.</strong>', hero)
+        self.assertRegex(hero, r'<p class="hero-reel-note"><svg[^>]*aria-hidden="true"')
+        self.assertIn(("Get the $97 kit", "#diy"), parser.links)
+        self.assertIn(("Kit + setup help", "#done-for-you"), parser.links)
         self.assertNotIn("Get setup help for $397", self.text)
 
     def test_realtor_hero_uses_new_tablet_loop_and_poster(self):
