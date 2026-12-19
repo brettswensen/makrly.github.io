@@ -61,7 +61,7 @@ class RealtorsPageTests(unittest.TestCase):
             "Built by real estate agents, for real estate agents.",
             "The Social Media AI Listing Kit that doesn’t sound like AI.",
             "Turn one listing into six ready-to-share social posts.",
-            "Plus, a cinematic Just Listed reel.",
+            "Plus, a cinematic ‘Just Listed’ reel",
             "Set up your voice and brand once, then use the same system for every listing.",
             "Get the $97 kit",
             "Kit + setup help",
@@ -70,7 +70,7 @@ class RealtorsPageTests(unittest.TestCase):
         ]
         positions = [text.index(line) for line in lines]
         self.assertEqual(positions, sorted(positions))
-        self.assertIn('<strong class="accent">Plus, a cinematic Just Listed reel.</strong>', hero)
+        self.assertIn('<strong class="accent">Plus, a cinematic ‘Just Listed’ reel</strong>', hero)
         self.assertRegex(hero, r'<p class="hero-reel-note"><svg[^>]*aria-hidden="true"')
         self.assertIn(("Get the $97 kit", "#diy"), parser.links)
         self.assertIn(("Kit + setup help", "#done-for-you"), parser.links)
