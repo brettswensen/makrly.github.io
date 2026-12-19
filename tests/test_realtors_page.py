@@ -176,7 +176,9 @@ class RealtorsPageTests(unittest.TestCase):
             ("phase-06-thank-you-referral", "Thank You and Referral"),
         ]
         sequence = self.section("listing-sequence")
-        self.assertIn("One listing. Six posts and one reel.", sequence)
+        self.assertIn("<h2>The campaign your seller expects.</h2>", sequence)
+        self.assertIn('<p class="section-lede">Six posts from Coming Soon through Sold, all built around your voice and brand. Just Listed also includes a cinematic reel.</p>', sequence)
+        self.assertNotIn("One listing. Six posts and one reel.", sequence)
         self.assertNotIn("Every stage includes a caption draft and a branded graphic output.", sequence)
         self.assertNotIn("Clear deliverables, ready for your review", sequence)
         self.assertNotIn("The product outputs are six static 9:16 posts", sequence)
