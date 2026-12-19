@@ -76,9 +76,12 @@ class RealtorsPageTests(unittest.TestCase):
             "Set up your voice and brand once",
             "Add the listing details and photos",
             "Get six posts and a Just Listed reel",
+            "a cinematic reel for the Just Listed launch",
+            "Each stage gets its own post, from Coming Soon through Sold.",
             "Make them yours and share when ready",
         ]:
             self.assertIn(line, walkthrough)
+        self.assertNotIn("a cinematic reel that carries the listing from Coming Soon through Sold", walkthrough)
 
     def test_walkthrough_graphics_are_accessible_and_present(self):
         expected = [
