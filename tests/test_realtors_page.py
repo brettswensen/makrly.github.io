@@ -65,6 +65,7 @@ class RealtorsPageTests(unittest.TestCase):
     def test_problem_copy_and_walkthrough_placement(self):
         problem = self.section("problem")
         self.assertIn("Your listings deserve more than one post.", problem)
+        self.assertNotIn("One listing has a whole story", problem)
         self.assertIn("You take the photos, write the MLS description, and share it once.", problem)
         self.assertIn("This kit gives you a reason to show up at every stage.", problem)
         self.assertLess(self.html.index('id="problem"'), self.html.index('id="walkthrough"'))
