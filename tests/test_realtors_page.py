@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import hashlib
 import re
 import unittest
 
@@ -114,6 +115,15 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn('aria-label="The six finished social media posts and the Just Listed reel playing on a phone"', walkthrough)
         self.assertIn("prefers-reduced-motion: reduce", self.html)
         self.assertIn("walkVideo.play()", self.html)
+
+    def test_step_three_uses_fixed_borderless_video(self):
+        expected = {
+            "step-03-campaign.mp4": "357696e32a7f688b2e410c3cf74f9c92b68a5b7cfd01a22520c0d8575b259651",
+            "step-03-campaign.webm": "9b4d411c211ae13816628e091582345561769c2e6b603409ec38a6e0e876e97d",
+        }
+        for name, digest in expected.items():
+            path = ASSETS / "walkthrough" / name
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
 
     def test_walkthrough_copy_matches_supplied_media(self):
         walkthrough = self.section("walkthrough")
