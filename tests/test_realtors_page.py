@@ -56,7 +56,7 @@ class RealtorsPageTests(unittest.TestCase):
         for line in [
             "Built by real estate agents, for real estate agents.",
             "The AI listing kit that doesn’t sound like AI.",
-            "Turn one listing into six ready-to-share social posts, with captions and branded graphics for every stage from Coming Soon through Sold. Set up your voice and brand once, then use the same system for every listing.",
+            "Turn one listing into six ready-to-share social posts, with captions and branded graphics from Coming Soon through Sold. You’ll also get a cinematic reel for the Just Listed launch. Set up your voice and brand once, then use the same system for every listing.",
             "$97 one time. No monthly fee. You review every post.",
         ]:
             self.assertIn(line, self.text)
