@@ -65,13 +65,21 @@ class RealtorsPageTests(unittest.TestCase):
             "Set up your voice and brand once, then use the same system for every listing.",
             "Get the $97 kit",
             "Kit + AI setup help $397",
-            "Cinematic Just Listed reel included",
-            "$97 one time. No monthly fee. You review every post.",
+            "Watch the sample reel",
+            "See how listing photos become a cinematic Just Listed reel. Included in the $97 kit.",
+            "$97 one time. No monthly fee.",
         ]
         positions = [text.index(line) for line in lines]
         self.assertEqual(positions, sorted(positions))
+        self.assertNotIn("You review every post.", text)
         self.assertIn('<strong class="accent">Plus, a cinematic ‘Just Listed’ reel</strong>', hero)
-        self.assertRegex(hero, r'<p class="hero-reel-note"><svg[^>]*aria-hidden="true"')
+        reel = "assets/hero-v2/just-listed-preview.mp4"
+        self.assertIn(f'id="watch-sample-reel" href="{reel}" aria-haspopup="dialog"', hero)
+        self.assertIn('<dialog class="sample-reel-dialog" id="sample-reel"', self.html)
+        self.assertIn('Full sample reel · 38 seconds · no audio', self.html)
+        self.assertIn(f'<video controls playsinline preload="none" width="1080" height="1920" poster="assets/hero-v2/just-listed-preview.jpg" src="{reel}"', self.html)
+        self.assertTrue((PAGE.parent / reel).is_file())
+        self.assertTrue((PAGE.parent / "assets/hero-v2/just-listed-preview.jpg").is_file())
         self.assertIn(("Get the $97 kit", "#diy"), parser.links)
         self.assertIn(("Kit + AI setup help $397", "#done-for-you"), parser.links)
         self.assertNotIn("Get setup help for $397", self.text)
