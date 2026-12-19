@@ -157,6 +157,22 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertNotIn("Built around your voice", self.text)
         self.assertNotIn("generic AI slop", self.text)
 
+    def test_everything_you_need_uses_supplied_campaign_graphic(self):
+        inside = self.section("inside")
+        for asset in [
+            "assets/kit-campaign/kit-campaign.webp",
+            "assets/kit-campaign/kit-campaign@2x.webp",
+            "assets/kit-campaign/kit-campaign.png",
+            "assets/kit-campaign/kit-campaign@2x.png",
+        ]:
+            self.assertIn(asset, inside)
+            self.assertTrue((PAGE.parent / asset).is_file())
+        self.assertIn('width="800" height="1050"', inside)
+        self.assertIn('class="kit-campaign"', inside)
+        self.assertIn("You add your listing, Makrly builds the campaign, and you get six branded social media posts and a Just Listed reel", inside)
+        self.assertNotIn('class="kit-box"', inside)
+        self.assertNotIn('class="files"', inside)
+
     def test_kit_and_pricing_match_approved_offer(self):
         for line in [
             "Everything you need to launch your next listing.",
@@ -196,7 +212,7 @@ class RealtorsPageTests(unittest.TestCase):
             self.assertNotIn(stale, self.text)
         self.assertNotIn('class="output"', self.html)
         self.assertNotIn('class="launch-plan"', self.html)
-        self.assertEqual(self.html.count("The Listing Launch Kit"), 2)  # title and the single kit treatment
+        self.assertEqual(self.html.count("The Listing Launch Kit"), 1)
 
     def test_accessibility_and_no_placeholder_links(self):
         self.assertIn('aria-label="Main navigation"', self.html)
