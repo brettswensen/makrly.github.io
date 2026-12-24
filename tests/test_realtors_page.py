@@ -160,14 +160,29 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn("prefers-reduced-motion: reduce", self.html)
         self.assertIn("walkVideo.play()", self.html)
 
-    def test_step_three_uses_fixed_borderless_video(self):
+    def test_under_contract_media_matches_supplied_delivery(self):
         expected = {
-            "step-03-campaign.mp4": "357696e32a7f688b2e410c3cf74f9c92b68a5b7cfd01a22520c0d8575b259651",
-            "step-03-campaign.webm": "9b4d411c211ae13816628e091582345561769c2e6b603409ec38a6e0e876e97d",
+            "walkthrough/step-03-campaign.webp": "e194f27a2439f599a69fc0f24909b21669e6f26a7c20f6b25d93f02a412ee5ed",
+            "walkthrough/step-03-campaign.mp4": "ab50d8cfddf058c4f546dc4daf48ec0056824b27c5046dbc3a179df10e324f73",
+            "walkthrough/step-03-campaign.webm": "d1692ffb06d1f73de68bef716a81a984daa7a448dc3704883e36741ccc67bfdf",
+            "kit-campaign/kit-campaign.webp": "be21687a06180c05386bd6c06de4e2ead1275c426b4b75ba10f3c6877db12da0",
+            "kit-campaign/kit-campaign@2x.webp": "06afcdd7eb0c01a99f70b0376dd0f6f09302cdd2d906bd3b1a5d0ba5c6b4a791",
+            "kit-campaign/kit-campaign.png": "ea434ee7ab0cecfc0869c8998421ee2faa7b36f0073d7ff76188022b29a045ff",
+            "kit-campaign/kit-campaign@2x.png": "d548697c27c519be77d5c01becc6ccaba9bed165e179095f71925f24f370bbbe",
+            "hero-v2/makrly-hero-poster@2x.jpg": "cbd897482f77551e4459e9a89143dbe817214f09c7f05e4811d2d399aa099924",
+            "hero-v2/makrly-hero@2x.mp4": "c1bfa5daacb6160e702e13fe9e3b7b2a6264722632996035186af5b05b36212c",
+            "hero-v2/makrly-hero@2x.webm": "9ee38203279b9f9c6df541b8e736f586a0ef0953dc1a45fade651a0266024b25",
+            "phases/phase-04-under-contract.jpg": "d2306431d6a9b078d715e540e11c55b8a8abd8c0a862ce33e1fb8cea374a1d59",
+            "phases/phase-04-under-contract.webp": "ad652b2f2d15a35be7e021fbd7219e4132364da66c368fccf1c38ad25f64ef29",
         }
         for name, digest in expected.items():
-            path = ASSETS / "walkthrough" / name
-            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest)
+            path = ASSETS / name
+            self.assertTrue(path.is_file(), name)
+            self.assertEqual(hashlib.sha256(path.read_bytes()).hexdigest(), digest, name)
+
+        for name in ("phase-04-sale-pending.jpg", "phase-04-sale-pending.webp"):
+            self.assertFalse((ASSETS / "phases" / name).exists(), name)
+        self.assertFalse((ASSETS / "walkthrough" / "03-campaign-output.svg").exists())
 
     def test_walkthrough_copy_matches_supplied_media(self):
         walkthrough = self.section("walkthrough")
@@ -180,7 +195,7 @@ class RealtorsPageTests(unittest.TestCase):
             ("phase-01-coming-soon", "Coming Soon"),
             ("phase-02-just-listed", "Just Listed"),
             ("phase-03-open-house", "Open House"),
-            ("phase-04-sale-pending", "Sale Pending"),
+            ("phase-04-under-contract", "Under Contract"),
             ("phase-05-sold", "Sold"),
             ("phase-06-thank-you-referral", "Thank You and Referral"),
         ]
@@ -198,6 +213,8 @@ class RealtorsPageTests(unittest.TestCase):
             for suffix in ("jpg", "webp"):
                 self.assertTrue((ASSETS / "phases" / f"{stem}.{suffix}").is_file())
         self.assertEqual(sequence.count('width="720" height="900"'), 6)
+        self.assertNotIn("Sale Pending", self.html)
+        self.assertNotIn("phase-04-sale-pending", self.html)
 
     def test_product_outputs_are_clear(self):
         for line in [
