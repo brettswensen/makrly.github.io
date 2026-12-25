@@ -63,11 +63,11 @@ class RealtorsPageTests(unittest.TestCase):
             "Turn one listing into six ready-to-share social posts.",
             "Plus, a cinematic ‘Just Listed’ reel",
             "Set up your voice and brand once, then use the same system for every listing.",
-            "Get the $197 kit",
-            "Kit + AI setup help $397",
+            "Get the $297 kit",
+            "Kit + AI setup help $497",
             "Watch the sample reel",
-            "See how listing photos become a cinematic Just Listed reel. Included in the $197 kit.",
-            "$197 one time. No monthly fee.",
+            "See how listing photos become a cinematic Just Listed reel. Included in the $297 kit.",
+            "$297 one time. No monthly fee.",
         ]
         positions = [text.index(line) for line in lines]
         self.assertEqual(positions, sorted(positions))
@@ -81,9 +81,9 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertRegex(self.html, r'<div class="sample-reel-frame"><video[^>]*></video><form method="dialog"><button class="reel-close" aria-label="Close reel" autofocus>')
         self.assertTrue((PAGE.parent / reel).is_file())
         self.assertTrue((PAGE.parent / "assets/hero-v2/just-listed-preview.jpg").is_file())
-        self.assertIn(("Get the $197 kit", "#diy"), parser.links)
-        self.assertIn(("Kit + AI setup help $397", "#done-for-you"), parser.links)
-        self.assertNotIn("Get setup help for $397", self.text)
+        self.assertIn(("Get the $297 kit", "#diy"), parser.links)
+        self.assertIn(("Kit + AI setup help $497", "#done-for-you"), parser.links)
+        self.assertNotIn("Get setup help for $497", self.text)
 
     def test_realtor_hero_uses_new_tablet_loop_and_poster(self):
         hero = self.section("top")
@@ -255,8 +255,8 @@ class RealtorsPageTests(unittest.TestCase):
             "Everything in the kit",
             "DIY Kit",
             "Done-with-you Setup",
-            "$197",
-            "$397",
+            "$297",
+            "$497",
             "One-time purchase. Set up once, use it for every listing.",
             "One-time screen share. We walk you through the setup using your own brand and one real listing.",
             "14-day money-back guarantee.",
@@ -270,8 +270,8 @@ class RealtorsPageTests(unittest.TestCase):
         for line in [
             "A complete social-media system for marketing a listing from the first announcement through the final thank-you. You get six 9:16 posts and one cinematic Just Listed reel, all built around your voice and brand.",
             "AI uses your Voice Guideline and property facts to help draft captions and graphic outputs. The kit provides the system; you review and decide what to share.",
-            "What does Makrly do in the $397 setup?",
-            "The $197 DIY kit includes a 14-day money-back guarantee.",
+            "What does Makrly do in the $497 setup?",
+            "The $297 DIY kit includes a 14-day money-back guarantee.",
         ]:
             self.assertIn(line, self.text)
 
@@ -297,7 +297,7 @@ class RealtorsPageTests(unittest.TestCase):
         markup = final.group(1)
         self.assertIn("<h2>Stop starting over with every listing.</h2>", markup)
         self.assertIn("Set up your voice and brand once. Then use the same system for six branded posts and a cinematic Just Listed reel on every listing. No subscription.", markup)
-        self.assertIn('>Get the $197 kit</a>', markup)
+        self.assertIn('>Get the $297 kit</a>', markup)
         self.assertIn('>Kit + setup help</a>', markup)
         self.assertNotIn("Your next listing deserves more than one post.", markup)
 
