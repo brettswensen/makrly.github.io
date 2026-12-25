@@ -56,23 +56,27 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn("Join us live and get the kit for $197 — the webinar-only price.", webinar)
         self.assertIn("January 5, 2027 at 1:00 PM MST", webinar)
         self.assertIn('id="webinar-countdown"', webinar)
+        for unit in ('days', 'hours', 'minutes', 'seconds'):
+            self.assertRegex(webinar, rf'id="webinar-{unit}">\d+</strong><abbr title="{unit}">')
         self.assertIn('data-target="2027-01-05T13:00:00-07:00"', webinar)
-        self.assertIn('aria-live="polite"', webinar)
+        self.assertIn('role="timer"', webinar)
         self.assertIn('action="https://formspree.io/f/xeenbzke" method="POST"', webinar)
         self.assertIn('type="email" name="email"', webinar)
         self.assertIn('name="source" value="realtors-webinar"', webinar)
         self.assertIn('name="_subject" value="Makrly Realtor Webinar Signup"', webinar)
+        self.assertIn('<h3>Save my spot</h3>', webinar)
+        self.assertIn('Spots are limited. Enter your email and we’ll send you the webinar link.', webinar)
         self.assertIn("Save my spot", webinar)
         self.assertLess(webinar.index('id="webinar-countdown"'), webinar.index('<form'))
         self.assertRegex(self.html, r'id="webinar"[\s\S]*?</section>\s*<section class="pricing" id="pricing"')
-        self.assertIn("Math.ceil((target-Date.now())/60000)", self.html)
-        self.assertIn("totalMinutes%60", self.html)
 
     def test_webinar_banner_links_to_signup(self):
         banner = self.html.split('<div class="webinar-banner">', 1)
         self.assertEqual(len(banner), 2, 'Missing webinar banner')
         content = banner[1].split('</div>', 1)[0]
-        self.assertIn('Next live workshop: January 5 at 1 PM MST. Get the kit for $197.', content)
+        self.assertIn('Next live workshop: January 5 at 1 PM MST', content)
+        self.assertNotIn('Get the kit', content)
+        self.assertNotIn('$197', content)
         self.assertIn(('Reserve my spot', '#webinar'), self.parser.links)
         self.assertLess(self.html.index('<header><div class="webinar-banner">'), self.html.index('<nav'))
 
@@ -82,6 +86,7 @@ class RealtorsPageTests(unittest.TestCase):
         hero = self.section("top")
         parser = PageParser()
         parser.feed(hero)
+        self.assertRegex(hero, r'‘Just Listed’ reel</strong>\. Set up your voice and brand once, then use the same system for every listing\.</p>')
         text = " ".join(parser.text)
         lines = [
             "Built by real estate agents, for real estate agents.",
