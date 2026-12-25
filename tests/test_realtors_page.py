@@ -50,6 +50,23 @@ class RealtorsPageTests(unittest.TestCase):
     def section(self, section_id):
         return self.html.split(f'id="{section_id}"', 1)[1].split("</section>", 1)[0]
 
+    def test_webinar_countdown_and_signup(self):
+        webinar = self.section("webinar")
+        self.assertIn("Next Webinar", webinar)
+        self.assertIn("January 5, 2027 at 1:00 PM MST", webinar)
+        self.assertIn('id="webinar-countdown"', webinar)
+        self.assertIn('data-target="2027-01-05T13:00:00-07:00"', webinar)
+        self.assertIn('aria-live="polite"', webinar)
+        self.assertIn('action="https://formspree.io/f/xeenbzke" method="POST"', webinar)
+        self.assertIn('type="email" name="email"', webinar)
+        self.assertIn('name="source" value="realtors-webinar"', webinar)
+        self.assertIn('name="_subject" value="Makrly Realtor Webinar Signup"', webinar)
+        self.assertIn("Save my spot", webinar)
+        self.assertLess(self.html.index('id="top"'), self.html.index('id="webinar"'))
+        self.assertLess(self.html.index('id="webinar"'), self.html.index('id="problem"'))
+        self.assertIn("Math.ceil((target-Date.now())/60000)", self.html)
+        self.assertIn("totalMinutes%60", self.html)
+
     def test_required_sections_and_approved_hero_copy(self):
         required = {"top", "problem", "walkthrough", "listing-sequence", "how-it-works", "inside", "pricing", "faq"}
         self.assertTrue(required.issubset(self.parser.ids), required - self.parser.ids)
