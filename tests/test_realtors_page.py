@@ -289,6 +289,17 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertNotIn('class="launch-plan"', self.html)
         self.assertEqual(self.html.count("The Listing Launch Kit"), 1)
 
+    def test_final_cta_wraps_the_page_with_approved_copy(self):
+        final = re.search(r'<section class="final">(.*?)</section>', self.html, re.S)
+        if final is None:
+            self.fail("Missing final CTA section")
+        markup = final.group(1)
+        self.assertIn("<h2>Stop starting over with every listing.</h2>", markup)
+        self.assertIn("Set up your voice and brand once. Then use the same system for six branded posts and a cinematic Just Listed reel on every listing. No subscription.", markup)
+        self.assertIn('>Get the $97 kit</a>', markup)
+        self.assertIn('>Kit + setup help</a>', markup)
+        self.assertNotIn("Your next listing deserves more than one post.", markup)
+
     def test_accessibility_and_no_placeholder_links(self):
         self.assertIn('aria-label="Main navigation"', self.html)
         self.assertIn('aria-label="Open menu"', self.html)
