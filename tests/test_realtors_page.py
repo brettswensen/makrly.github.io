@@ -52,7 +52,8 @@ class RealtorsPageTests(unittest.TestCase):
 
     def test_webinar_countdown_and_signup(self):
         webinar = self.section("webinar")
-        self.assertIn("Next Webinar", webinar)
+        self.assertIn("Next live workshop", webinar)
+        self.assertIn("Join us live and get the kit for $197 — the webinar-only price.", webinar)
         self.assertIn("January 5, 2027 at 1:00 PM MST", webinar)
         self.assertIn('id="webinar-countdown"', webinar)
         self.assertIn('data-target="2027-01-05T13:00:00-07:00"', webinar)
@@ -62,10 +63,18 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn('name="source" value="realtors-webinar"', webinar)
         self.assertIn('name="_subject" value="Makrly Realtor Webinar Signup"', webinar)
         self.assertIn("Save my spot", webinar)
-        self.assertLess(self.html.index('id="top"'), self.html.index('id="webinar"'))
-        self.assertLess(self.html.index('id="webinar"'), self.html.index('id="problem"'))
+        self.assertLess(webinar.index('id="webinar-countdown"'), webinar.index('<form'))
+        self.assertRegex(self.html, r'id="webinar"[\s\S]*?</section>\s*<section class="pricing" id="pricing"')
         self.assertIn("Math.ceil((target-Date.now())/60000)", self.html)
         self.assertIn("totalMinutes%60", self.html)
+
+    def test_webinar_banner_links_to_signup(self):
+        banner = self.html.split('<div class="webinar-banner">', 1)
+        self.assertEqual(len(banner), 2, 'Missing webinar banner')
+        content = banner[1].split('</div>', 1)[0]
+        self.assertIn('Next live workshop: January 5 at 1 PM MST. Get the kit for $197.', content)
+        self.assertIn(('Reserve my spot', '#webinar'), self.parser.links)
+        self.assertLess(self.html.index('<header><div class="webinar-banner">'), self.html.index('<nav'))
 
     def test_required_sections_and_approved_hero_copy(self):
         required = {"top", "problem", "walkthrough", "listing-sequence", "how-it-works", "inside", "pricing", "faq"}
@@ -244,7 +253,7 @@ class RealtorsPageTests(unittest.TestCase):
         self.assertIn("Sound like the agent you already are.", self.text)
         self.assertIn("Most AI can describe a house. The problem is, it sounds like everyone else. Makrly starts with your own words, your style, and the way you talk to clients, so the finished posts actually sound like you.", self.text)
         self.assertNotIn("Generic AI can describe a house.", self.text)
-        self.assertNotIn("—", self.text)
+        self.assertNotIn("—", self.text.replace("Join us live and get the kit for $197 — the webinar-only price.", "", 1))
         self.assertIn("You set up your voice once, add each listing’s details, and review before anything goes live.", self.text)
         self.assertNotIn("Built around your voice", self.text)
         self.assertNotIn("generic AI slop", self.text)
